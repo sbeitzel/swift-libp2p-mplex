@@ -72,7 +72,7 @@ public class MPLEXStream: _Stream {
     public var on: ((LibP2PCore.StreamEvent) -> EventLoopFuture<Void>)?
 
     public func write(_ data: Data) -> EventLoopFuture<Void> {
-        self.write(channel.allocator.buffer(bytes: data.bytes))
+        self.write(channel.allocator.buffer(bytes: data))
     }
 
     public func write(_ bytes: [UInt8]) -> EventLoopFuture<Void> {
